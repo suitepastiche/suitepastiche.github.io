@@ -14,7 +14,14 @@ header_pages:
 theme: minima
 markdown: kramdown
 
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
 exclude:
+  - Gemfile
+  - Gemfile.lock
   - node_modules
   - vendor
   - .bundle

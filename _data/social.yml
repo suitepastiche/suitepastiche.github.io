@@ -1,14 +1,14 @@
-- key: instagram
-  title: Instagram
-  url: "https://www.instagram.com/suitepastiche"
-  external: true
+- key: email
+  title: Email
+  url: "mailto:hi@suitepastiche.com"
+  external: false
 
 - key: mixcloud
   title: Mixcloud
   url: "https://www.mixcloud.com/suitepastiche"
   external: true
 
-- key: email
-  title: Email
-  encoded: "aGlAc3VpdGVwYXN0aWNoZS5jb20="
-  external: false
+- key: instagram
+  title: Instagram
+  url: "https://www.instagram.com/suitepastiche"
+  external: true

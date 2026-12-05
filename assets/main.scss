@@ -4,11 +4,24 @@
 @import "minima";
 
 // Colour variables
-$background: #90a440;
-$background-dark: #a1b25b;
+$background: #6a7a2f;
+$background-dark: #586727;
 $text: #ffffff;
 $link: #ffffff;
 $link-hover: #e2e4d1;
+
+// Accessibility utilities
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
 
 // Custom fonts
 @font-face {
@@ -64,7 +77,8 @@ a:hover {
 		}
 
 		&:hover {
-			color: $link-hover;
+			color: $text;
+			text-decoration: underline;
 		}
 	}
 }
@@ -105,13 +119,17 @@ a:hover {
 		transition: color 0.3s ease;
 
 		&:hover {
-			color: $link-hover;
+			color: $text;
 		}
 	}
 }
 
 .post-title {
 	color: $text;
+}
+
+.post-header-center {
+	text-align: center;
 }
 
 // Mixcloud iframe style
@@ -161,6 +179,14 @@ a:hover {
 		display: inline-block;
 		vertical-align: middle;
 		fill: currentColor;
+	}
+
+	.svg-icon--outline {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
 	}
 }
 
@@ -224,6 +250,10 @@ a:hover {
 }
 
 // Lightbox overlay style
+body.gallery-open {
+	overflow: hidden;
+}
+
 .gallery-overlay {
 	position: fixed;
 	inset: 0;
@@ -233,6 +263,7 @@ a:hover {
 	justify-content: center;
 	padding: 1rem;
 	background: rgba(0, 0, 0, 0.85);
+	overscroll-behavior: contain;
 }
 
 .gallery-overlay.is-open {
@@ -267,6 +298,10 @@ a:hover {
 	font-size: 2rem;
 	cursor: pointer;
 	padding: 1rem;
+}
+
+.gallery-nav:disabled {
+	visibility: hidden;
 }
 
 #gallery-prev { left: 1.5rem; }
