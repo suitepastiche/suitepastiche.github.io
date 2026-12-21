@@ -27,10 +27,8 @@ We can't wait to see you at the [next party](/tickets/)!
 
 ## Social expectations
 
-To help us preserve our unique party environment, please:
+We pride ourselves on cultivating a unique party environment. Please help us keep it that way!
 
-* **Treat your fellow guests, staff, and the equipment with love, care, and respect.** Unsafe and anti-social behaviour isn’t tolerated. If you feel uncomfortable about anything, let the venue staff know.
-
-* **Keep phones and loud conversations off the dance floor.** We want to keep it as a sacred space to physically connect with the music, yourself, and other dancers.
-
-* **Try and put aside time for the entire party,** as it's best experienced as a collective journey from start to finish. To this end, there are no pass-outs, and doors close at midnight.
+- **Treat your fellow guests, staff, and the equipment with love, care, and respect.** Unsafe or anti-social behaviour isn’t tolerated. If you feel uncomfortable about anything during the party, let the venue staff know.
+- **Keep phones and conversations off the dance floor.** It’s a sacred space to physically and emotionally connect with the music, yourself, and other dancers.
+- **Come early, stay late.** Our parties are best experienced as a collective journey. To this end, there’s no re-entry, and doors close at midnight.
