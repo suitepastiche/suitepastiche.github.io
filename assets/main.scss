@@ -77,8 +77,8 @@ a:hover {
 		}
 
 		&:hover {
-			color: $text;
-			text-decoration: underline;
+			color: $link-hover;
+			text-decoration: none;
 		}
 	}
 }
@@ -119,7 +119,7 @@ a:hover {
 		transition: color 0.3s ease;
 
 		&:hover {
-			color: $text;
+			color: $link-hover;
 		}
 	}
 }
