@@ -1,6 +1,6 @@
-- key: email
-  title: Email
-  url: "mailto:hi@suitepastiche.com"
+- key: contact
+  title: Contact
+  url: "/contact/"
   external: false
 
 - key: mixcloud
