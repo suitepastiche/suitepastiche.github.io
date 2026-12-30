@@ -88,9 +88,9 @@ body {
 			left: 0;
 			height: 1px;
 			background: currentColor;
-			transform: scaleX(0);
-			transform-origin: right center;
-			transition: transform 0.3s ease;
+			transform: translateY(-3px);
+			opacity: 0;
+			transition: transform 0.3s ease, opacity 0.3s ease;
 		}
 
 		&:not(:last-child) {
@@ -103,8 +103,8 @@ body {
 			transform: translateY(-2px);
 
 			&::after {
-				transform: scaleX(1);
-				transform-origin: left center;
+				transform: translateY(0);
+				opacity: 1;
 			}
 		}
 
@@ -431,6 +431,7 @@ body {
 			display: block;
 			height: 1px;
 			background: rgba($text, 0.65);
+			opacity: 1;
 			transform: translateY(0);
 			transition: transform 0.3s ease;
 			pointer-events: none;
