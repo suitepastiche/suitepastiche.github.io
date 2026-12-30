@@ -4,8 +4,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const overlayImg = document.getElementById('gallery-overlay-img');
   const closeBtn = document.getElementById('gallery-close');
-  const prevBtn = document.getElementById('gallery-prev');
-  const nextBtn = document.getElementById('gallery-next');
   const items = Array.from(document.querySelectorAll('.gallery-item'));
   const swipeThreshold = 50;
   let currentIndex = -1;
@@ -13,19 +11,10 @@ document.addEventListener('DOMContentLoaded', function () {
   let touchStartX = null;
   let touchStartY = null;
 
-  function updateNav() {
-    prevBtn.disabled = currentIndex <= 0;
-    nextBtn.disabled = currentIndex >= items.length - 1;
-
-    if (prevBtn.disabled && document.activeElement === prevBtn) closeBtn.focus();
-    if (nextBtn.disabled && document.activeElement === nextBtn) closeBtn.focus();
-  }
-
   function goTo(index) {
     currentIndex = index;
     overlayImg.src = items[index].href;
     overlayImg.alt = 'Photo ' + (index + 1) + ' of ' + items.length;
-    updateNav();
   }
 
   function openOverlay(index, trigger) {
@@ -51,32 +40,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function showPrevious() {
-    if (currentIndex > 0) goTo(currentIndex - 1);
+    if (currentIndex < 0) return;
+    goTo((currentIndex - 1 + items.length) % items.length);
   }
 
   function showNext() {
-    if (currentIndex < items.length - 1) goTo(currentIndex + 1);
+    if (currentIndex < 0) return;
+    goTo((currentIndex + 1) % items.length);
   }
 
   function trapFocus(event) {
-    const focusable = [closeBtn, prevBtn, nextBtn].filter(function (button) {
-      return !button.disabled;
-    });
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-
-    if (!overlay.contains(document.activeElement)) {
-      event.preventDefault();
-      first.focus();
-      return;
-    }
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    event.preventDefault();
+    closeBtn.focus();
   }
 
   items.forEach(function (item, index) {
@@ -87,8 +62,15 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   closeBtn.addEventListener('click', closeOverlay);
-  prevBtn.addEventListener('click', showPrevious);
-  nextBtn.addEventListener('click', showNext);
+
+  overlayImg.addEventListener('click', function (event) {
+    const bounds = overlayImg.getBoundingClientRect();
+    if (event.clientX < bounds.left + bounds.width / 2) {
+      showPrevious();
+    } else {
+      showNext();
+    }
+  });
 
   overlay.addEventListener('click', function (event) {
     if (event.target === overlay) closeOverlay();
@@ -123,12 +105,13 @@ document.addEventListener('DOMContentLoaded', function () {
     touchStartY = null;
 
     if (Math.abs(deltaX) < swipeThreshold || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+    if (event.cancelable) event.preventDefault();
     if (deltaX < 0) {
       showNext();
     } else {
       showPrevious();
     }
-  }, { passive: true });
+  }, { passive: false });
 
   overlay.addEventListener('touchcancel', function () {
     touchStartX = null;

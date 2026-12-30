@@ -531,6 +531,22 @@ body {
 	height: 100%;
 	object-fit: cover;
 	display: block;
+	transition: transform 0.3s ease;
+}
+
+.gallery-item:focus-visible {
+	outline: 1px solid $text;
+	outline-offset: 3px;
+}
+
+.gallery-item:focus-visible img {
+	transform: scale(1.04);
+}
+
+@media (hover: hover) {
+	.gallery-item:hover img {
+		transform: scale(1.04);
+	}
 }
 
 // Lightbox overlay style
@@ -559,37 +575,61 @@ body.gallery-open {
 	max-height: 90vh;
 	width: auto;
 	height: auto;
+	cursor: pointer;
 }
 
 .gallery-close {
 	position: absolute;
 	top: 1rem;
 	right: 1rem;
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0.625rem;
 	background: transparent;
 	border: none;
+	border-radius: 50%;
 	color: $text;
-	font-size: 2rem;
 	cursor: pointer;
 }
 
-.gallery-nav {
+.gallery-close:focus-visible {
+	outline: 1px solid $text;
+	outline-offset: 2px;
+}
+
+.gallery-close-icon {
+	position: relative;
+	display: block;
+	width: 1.5rem;
+	height: 1.125rem;
+	transition: transform 0.3s ease;
+}
+
+.gallery-close:hover .gallery-close-icon {
+	transform: scale(1.08);
+}
+
+.gallery-close-icon span {
 	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	background: transparent;
-	border: none;
-	color: $text;
-	font-size: 2rem;
-	cursor: pointer;
-	padding: 1rem;
+	top: 0.5rem;
+	left: 0;
+	display: block;
+	width: 100%;
+	height: 2px;
+	border-radius: 2px;
+	background: $text;
 }
 
-.gallery-nav:disabled {
-	visibility: hidden;
+.gallery-close-icon span:nth-child(1) {
+	transform: rotate(45deg);
 }
 
-#gallery-prev { left: 1.5rem; }
-#gallery-next { right: 1.5rem; }
+.gallery-close-icon span:nth-child(2) {
+	transform: rotate(-45deg);
+}
 
 // 404 page style
 .not-found {
@@ -673,6 +713,7 @@ body.gallery-open {
 	.site-header .page-link,
 	.site-header .page-link::after,
 	.post-content a,
+	.gallery-item img,
 	.social-icons a,
 	.contact-submit,
 	.menu-enhanced .site-nav .trigger,
@@ -681,6 +722,7 @@ body.gallery-open {
 	.menu-enhanced .site-nav .trigger .page-link::before,
 	.menu-enhanced .site-nav .trigger .page-link::after,
 	.menu-enhanced .site-nav .trigger .page-link .page-link-text,
+	.gallery-close-icon,
 	.menu-toggle .menu-icon,
 	.menu-icon span {
 		transition: none;
@@ -694,6 +736,12 @@ body.gallery-open {
 
 	.site-header .page-link:hover,
 	.site-header .page-link:focus-visible {
+		transform: none;
+	}
+
+	.gallery-item:hover img,
+	.gallery-item:focus-visible img,
+	.gallery-close:hover .gallery-close-icon {
 		transform: none;
 	}
 
