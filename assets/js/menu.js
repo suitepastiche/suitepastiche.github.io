@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', function () {
     return toggle.getAttribute('aria-expanded') === 'true';
   }
 
-  function setOpen(open, returnFocus, suppressFocusRing) {
+  function setOpen(open, returnFocus) {
     const expanded = media.matches && open;
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-label', expanded ? 'Close menu' : 'Open menu');
@@ -23,10 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (!expanded && returnFocus) {
-      toggle.classList.toggle('focus-ring-suppressed', Boolean(suppressFocusRing));
       toggle.focus();
-    } else {
-      toggle.classList.remove('focus-ring-suppressed');
     }
   }
 
@@ -50,16 +47,12 @@ document.addEventListener('DOMContentLoaded', function () {
     setOpen(!isOpen(), false);
   });
 
-  toggle.addEventListener('blur', function () {
-    toggle.classList.remove('focus-ring-suppressed');
-  });
-
   document.addEventListener('keydown', function (event) {
     if (!isOpen()) return;
 
     if (event.key === 'Escape') {
       event.preventDefault();
-      setOpen(false, true, true);
+      setOpen(false, true);
     } else if (event.key === 'Tab') {
       trapFocus(event);
     }

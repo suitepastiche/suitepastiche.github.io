@@ -4,9 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const status = document.getElementById('contact-status');
   const button = form.querySelector('button[type="submit"]');
-  if (!status || !button) return;
+  const FORM_ID = form.dataset.formId;
+  if (!status || !button || !FORM_ID) return;
 
-  const FORM_ID = 'lnr0wa95hw6';
   const successMessage = "Thanks for getting in touch! We'll get back to you soon.";
   const emailError = 'Add an email address';
   const messageError = 'Write a message';
@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', function () {
     status.textContent = message;
     status.className = 'contact-status contact-status-' + type;
     status.hidden = false;
-    status.focus();
+    if (type === 'error') status.focus();
   }
 
   form.addEventListener('submit', async function (event) {

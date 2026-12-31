@@ -4,9 +4,16 @@ title: Contact
 permalink: /contact/
 description: Get in touch with Suite Pastiche
 contact_form: true
+forminit_id: lnr0wa95hw6
 ---
 
-<form id="contact-form" class="contact-form" action="https://forminit.com/f/lnr0wa95hw6" method="POST" enctype="multipart/form-data">
+<form
+  id="contact-form"
+  class="contact-form"
+  action="https://forminit.com/f/{{ page.forminit_id | escape }}"
+  data-form-id="{{ page.forminit_id | escape }}"
+  method="POST"
+  enctype="multipart/form-data">
   <div class="contact-field">
     <label for="contact-name">Name (optional)</label>
     <input type="text" id="contact-name" name="fi-sender-fullName" autocomplete="name" maxlength="100">
