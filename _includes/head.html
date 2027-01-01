@@ -17,6 +17,10 @@
   <link rel="preconnect" href="https://eocampaign1.com">
   {%- endif -%}
 
+  {%- if page.humanitix_popup -%}
+  <script src="https://events.humanitix.com/scripts/widgets/popup.js" type="module"></script>
+  {%- endif -%}
+
   {%- if page.gallery -%}
   <script src="{{ '/assets/js/gallery.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {%- endif -%}
